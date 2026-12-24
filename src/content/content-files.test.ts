@@ -10,6 +10,7 @@ import { parseNowFile, parseNowText } from "./now-text";
 import {
   createProfileSchema,
   createProjectSchema,
+  createSideProjectSchema,
   educationSchema,
   experienceSchema,
   nowSchema,
@@ -49,6 +50,7 @@ const COLLECTION_SCHEMAS: Record<keyof RawCollections, z.ZodType> = {
   experience: experienceSchema,
   education: educationSchema,
   projects: createProjectSchema(imageFileExists),
+  sideProjects: createSideProjectSchema(imageFileExists),
   skills: skillGroupSchema,
   now: nowSchema,
 };
@@ -87,12 +89,13 @@ async function loadCollection(collection: keyof RawCollections) {
 }
 
 async function loadRealContent() {
-  const [profile, experience, education, projects, skills, now] =
+  const [profile, experience, education, projects, sideProjects, skills, now] =
     await Promise.all([
       loadCollection("profile"),
       loadCollection("experience"),
       loadCollection("education"),
       loadCollection("projects"),
+      loadCollection("sideProjects"),
       loadCollection("skills"),
       loadCollection("now"),
     ]);
@@ -101,6 +104,7 @@ async function loadRealContent() {
     experience,
     education,
     projects,
+    sideProjects,
     skills,
     now,
   } as RawCollections);

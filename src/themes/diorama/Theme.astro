@@ -10,8 +10,15 @@ import "./tokens.css";
 import "./theme.css";
 
 const theme: ThemeName = "diorama";
-const { profile, contactLinks, experience, education, projects, skills } =
-  await getSiteContent();
+const {
+  profile,
+  contactLinks,
+  experience,
+  education,
+  projects,
+  sideProjects,
+  skills,
+} = await getSiteContent();
 const [city] = profile.location.split(",");
 ---
 
@@ -213,6 +220,47 @@ const [city] = profile.location.split(",");
                 <p class="set__meta">
                   {project.role}
                   <span>{project.dates}</span>
+                </p>
+                <ul>
+                  {project.points.map((point) => (
+                    <li>{point}</li>
+                  ))}
+                </ul>
+                <p class="set__tech">
+                  {project.tech.map((name) => (
+                    <span>{name}</span>
+                  ))}
+                </p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap">
+        <h2 class="h2">Side projects</h2>
+        <p class="lede">{profile.sideProjectsLede}</p>
+        <div class="sets">
+          {sideProjects.map((project) => (
+            <article class:list={["set", `set--${project.color}`]}>
+              <div class="set__lid">
+                <Image
+                  class="set__logo"
+                  src={project.logo}
+                  alt={`${project.name} logo`}
+                />
+                <div>
+                  <h3>{project.name}</h3>
+                  <p>{project.blurb}</p>
+                </div>
+              </div>
+              <div class="set__body">
+                <p class="set__meta">
+                  <a href={project.url} target="_blank" rel="noopener">
+                    {project.urlLabel}
+                  </a>
                 </p>
                 <ul>
                   {project.points.map((point) => (

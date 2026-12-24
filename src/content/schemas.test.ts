@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import {
   createProfileSchema,
   createProjectSchema,
+  createSideProjectSchema,
   educationSchema,
   experienceSchema,
   nowSchema,
@@ -32,6 +33,7 @@ const fakeImage = (() =>
 
 const profileSchema = createProfileSchema(fakeImage);
 const projectSchema = createProjectSchema(fakeImage);
+const sideProjectSchema = createSideProjectSchema(fakeImage);
 
 type RawEntry = Record<string, unknown>;
 
@@ -67,6 +69,17 @@ const validProject = (): RawEntry => ({
   tech: ["Next.js"],
 });
 
+const validSideProject = (): RawEntry => ({
+  order: 1,
+  name: "Commuter City",
+  color: "cobalt",
+  logo: "./assets/logos/commuter-city.png",
+  blurb: "A transit game",
+  url: "https://game.example.com",
+  points: ["Draw lines"],
+  tech: ["Phaser"],
+});
+
 const validSkillGroup = (): RawEntry => ({
   order: 1,
   group: "Languages",
@@ -93,6 +106,7 @@ const validProfile = (): RawEntry => ({
   about: ["A paragraph."],
   favouriteGame: "Sekiro",
   projectsLede: "Products I built.",
+  sideProjectsLede: "Things I made.",
   contactLead: "Email me first.",
   contactNote: "Email is fastest.",
   facts: [{ value: "5+", label: "years" }],
@@ -107,6 +121,11 @@ const ALL_SCHEMAS = [
   { name: "experience", schema: experienceSchema, valid: validExperience },
   { name: "education", schema: educationSchema, valid: validEducation },
   { name: "project", schema: projectSchema, valid: validProject },
+  {
+    name: "side project",
+    schema: sideProjectSchema,
+    valid: validSideProject,
+  },
   { name: "skill group", schema: skillGroupSchema, valid: validSkillGroup },
   { name: "now", schema: nowSchema, valid: validNow },
 ];
@@ -116,7 +135,13 @@ const DATED_SCHEMAS = ALL_SCHEMAS.filter(({ name }) =>
 );
 
 const ORDERED_SCHEMAS = ALL_SCHEMAS.filter(({ name }) =>
-  ["experience", "education", "project", "skill group"].includes(name),
+  [
+    "experience",
+    "education",
+    "project",
+    "side project",
+    "skill group",
+  ].includes(name),
 );
 
 /** The problems an editor would read: which field, and what is wrong with it. */
@@ -321,6 +346,22 @@ describe("project schema", () => {
 
     expect(problems.map((problem) => problem.field)).toEqual(["color"]);
   });
+});
+
+describe("side project schema", () => {
+  it.each(["http://game.example.com", "game.example.com", ""])(
+    "rejects %j as a link, naming the field",
+    async (url) => {
+      const problems = await problemsIn(sideProjectSchema, {
+        ...validSideProject(),
+        url,
+      });
+
+      expect(problems).toEqual([
+        { field: "url", message: "must be an https URL" },
+      ]);
+    },
+  );
 });
 
 describe.each(IMAGE_FIELDS)("$field path", ({ field, schema, valid }) => {

@@ -1,0 +1,17 @@
+# The key is the project id and "order" sets the display position. Every side project needs a
+# logo and an https "url", which shows as its host name.
+commuter-city:
+  order: 1
+  name: Commuter City
+  color: cobalt
+  logo: ./assets/logos/commuter-city.png
+  blurb: A browser game about building public transport for a real city.
+  url: https://commute.ahmadnaeem.dev
+  points:
+    - Draw metro and bus lines over a real map of Lahore, London or New York, and watch commuters decide whether to ride, drive or walk.
+    - Set fares, run enough vehicles for rush hour, and hit the city's ridership targets without running out of money.
+    - Comes with a tutorial, plus a sandbox with unlimited money for trying things out.
+  tech:
+    - TypeScript
+    - Phaser
+    - Vite

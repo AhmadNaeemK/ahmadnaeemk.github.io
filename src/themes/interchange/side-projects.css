@@ -1,0 +1,11 @@
+/* Side projects: drawn as routes, like Projects. The five letters belong to the header's
+   sections, so this heading wears a transfer station's ring instead. */
+[data-rail-theme-root="interchange"] {
+  & .bullet--transfer {
+    background: var(--bg);
+    border: 8px solid var(--ink);
+  }
+  & .route__meta a {
+    color: var(--ink);
+  }
+}

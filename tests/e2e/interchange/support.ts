@@ -62,20 +62,29 @@ const withDates = <Entry extends { start: string; end: string }>(
 ) => ({ ...entry, ...dateLabels(entry.start, entry.end) });
 
 async function readContent() {
-  const [profiles, experience, education, projects, skills, nows] =
-    await Promise.all([
-      readCollection("profile"),
-      readCollection("experience"),
-      readCollection("education"),
-      readCollection("projects"),
-      readCollection("skills"),
-      readCollection("now"),
-    ]);
+  const [
+    profiles,
+    experience,
+    education,
+    projects,
+    sideProjects,
+    skills,
+    nows,
+  ] = await Promise.all([
+    readCollection("profile"),
+    readCollection("experience"),
+    readCollection("education"),
+    readCollection("projects"),
+    readCollection("sideProjects"),
+    readCollection("skills"),
+    readCollection("now"),
+  ]);
   return {
     profile: profiles[0],
     experience: inOrder(experience).map(withDates),
     education: inOrder(education).map(withDates),
     projects: inOrder(projects).map(withDates),
+    sideProjects: inOrder(sideProjects),
     skills: inOrder(skills),
     now: nows[0].items,
   };

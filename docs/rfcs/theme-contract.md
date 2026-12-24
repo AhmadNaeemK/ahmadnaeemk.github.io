@@ -41,6 +41,8 @@ The six keys are `top`, `about`, `work`, `projects`, `skills` and `contact` (`SE
 
 The contract owns the header link labels (`NAV_SECTIONS`: About, Work, Projects, Skills, Contact), because they are tied to these keys. `top` has no header link; the site mark links to it.
 
+Every theme also shows "Side projects" between `projects` and `skills`. It has no key, id or header link, so while it is being read the current section is `projects`.
+
 **Keeping the section across a switch.** `src/scene/theme.ts` does this in one synchronous step:
 
 1. Find the outgoing theme's current key. On a history step, read it at `popstate`: WebKit restores the scroll before `hashchange`, to a position saved for the other theme.
