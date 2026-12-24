@@ -1,0 +1,48 @@
+---
+import { Image } from "astro:assets";
+import { getSiteContent } from "../../../content/site";
+import "./projects.css";
+
+const { profile, sideProjects } = await getSiteContent();
+---
+
+<section class="sec">
+  <div class="wrap">
+    <h2 class="h2">
+      Side quests <span class="h2__sub">Side projects</span>
+    </h2>
+    <p class="lede">{profile.sideProjectsLede}</p>
+    <div class="inv">
+      {sideProjects.map((project) => (
+        <article class={`panel slot slot--${project.color}`}>
+          <div class="slot__head">
+            <Image
+              class="slot__logo"
+              src={project.logo}
+              alt={`${project.name} logo`}
+            />
+            <div>
+              <h3>{project.name}</h3>
+              <p>{project.blurb}</p>
+            </div>
+          </div>
+          <p class="slot__meta">
+            <a href={project.url} target="_blank" rel="noopener">
+              {project.urlLabel}
+            </a>
+          </p>
+          <ul>
+            {project.points.map((point) => (
+              <li>{point}</li>
+            ))}
+          </ul>
+          <p class="slot__tech">
+            {project.tech.map((name) => (
+              <span>{name}</span>
+            ))}
+          </p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

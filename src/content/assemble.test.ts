@@ -9,6 +9,7 @@ const ORDERED_COLLECTIONS = [
   "experience",
   "education",
   "projects",
+  "sideProjects",
   "skills",
 ] as const;
 
@@ -46,6 +47,7 @@ const profileEntry = (id = "ahmad") => ({
     about: ["A paragraph."],
     favouriteGame: "Sekiro",
     projectsLede: "Products I built.",
+    sideProjectsLede: "Things I made.",
     contactLead: "Email me first.",
     contactNote: "Email is fastest.",
     facts: [{ value: "5+", label: "years" }],
@@ -97,6 +99,20 @@ const projectEntry = (id: string, order: number) => ({
   },
 });
 
+const sideProjectEntry = (id: string, order: number) => ({
+  id,
+  data: {
+    order,
+    name: "Commuter City",
+    color: "cobalt" as const,
+    logo: image(),
+    blurb: "A transit game",
+    url: "https://game.example.com/play",
+    points: ["Draw lines"],
+    tech: ["Phaser"],
+  },
+});
+
 const skillEntry = (id: string, order: number) => ({
   id,
   data: { order, group: "Languages", items: ["TypeScript"] },
@@ -116,6 +132,7 @@ const ORDERED_ENTRY_FACTORIES = {
   experience: experienceEntry,
   education: educationEntry,
   projects: projectEntry,
+  sideProjects: sideProjectEntry,
   skills: skillEntry,
 };
 
@@ -126,6 +143,7 @@ const rawCollections = (
   experience: [experienceEntry("job", 1)],
   education: [educationEntry("degree", 1)],
   projects: [projectEntry("gumdrop", 1)],
+  sideProjects: [sideProjectEntry("commuter-city", 1)],
   skills: [skillEntry("languages", 1)],
   now: [nowEntry()],
   ...overrides,
@@ -188,6 +206,16 @@ describe("assembleSiteContent", () => {
         id: "gumdrop",
         dates: "Jun 2025 – Present",
         logo: image(),
+      });
+    });
+
+    it("labels a side project's link with its host name", () => {
+      const { sideProjects } = assembleSiteContent(rawCollections());
+
+      expect(sideProjects[0]).toMatchObject({
+        id: "commuter-city",
+        url: "https://game.example.com/play",
+        urlLabel: "game.example.com",
       });
     });
 
@@ -266,6 +294,7 @@ describe("assembleSiteContent", () => {
       ["experience", "src/content/experience.yaml"],
       ["education", "src/content/education.yaml"],
       ["projects", "src/content/projects.yaml"],
+      ["sideProjects", "src/content/sideProjects.yaml"],
       ["skills", "src/content/skills.yaml"],
       ["now", "src/content/now.txt"],
     ])("fails on an empty %s, pointing at %s", (collection, filePath) => {

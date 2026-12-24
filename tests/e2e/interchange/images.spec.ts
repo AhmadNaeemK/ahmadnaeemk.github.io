@@ -119,9 +119,9 @@ test("each image is a file with its size set, and nothing in the theme is a data
       })),
     );
 
-  // The portrait, the contact photo and every project's logo.
-  const { projects } = await content;
-  expect(images.length).toBe(projects.length + 2);
+  // The portrait, the contact photo and the logo of every project and side project.
+  const { projects, sideProjects } = await content;
+  expect(images.length).toBe(projects.length + sideProjects.length + 2);
   for (const image of images) {
     expect(image.src).toMatch(/^\//);
     expect(image.width).toBeGreaterThan(0);
@@ -151,12 +151,12 @@ test("a fresh load of Interchange loads every image once reached, and the text a
   await expectAllImagesLoadWhenReached(page);
   await waitFrames(page, 2);
 
-  const { profile, projects } = await content;
+  const { profile, projects, sideProjects } = await content;
   const themeRoot = root(page, THEME);
   await expect(
     themeRoot.getByRole("img", { name: profile.portraitAlt, exact: true }),
   ).toBeVisible();
-  for (const { name } of projects) {
+  for (const { name } of [...projects, ...sideProjects]) {
     await expect(
       themeRoot.getByRole("img", { name: `${name} logo`, exact: true }),
     ).toBeVisible();

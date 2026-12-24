@@ -3,6 +3,7 @@ import { parseNowFile } from "./content/now-text";
 import {
   createProfileSchema,
   createProjectSchema,
+  createSideProjectSchema,
   educationSchema,
   experienceSchema,
   nowSchema,
@@ -26,6 +27,10 @@ export const collections = {
   projects: defineCollection({
     loader: strictFile("src/content/projects.yaml"),
     schema: ({ image }) => createProjectSchema(image),
+  }),
+  sideProjects: defineCollection({
+    loader: strictFile("src/content/sideProjects.yaml"),
+    schema: ({ image }) => createSideProjectSchema(image),
   }),
   skills: defineCollection({
     loader: strictFile("src/content/skills.yaml"),

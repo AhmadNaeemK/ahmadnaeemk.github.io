@@ -12,12 +12,20 @@ import "./sections.css";
 import "./about.css";
 import "./work.css";
 import "./projects.css";
+import "./side-projects.css";
 import "./skills.css";
 import "./contact.css";
 
 const theme: ThemeName = "interchange";
-const { profile, contactLinks, experience, education, projects, skills } =
-  await getSiteContent();
+const {
+  profile,
+  contactLinks,
+  experience,
+  education,
+  projects,
+  sideProjects,
+  skills,
+} = await getSiteContent();
 const [aboutLine, workLine, projectsLine, skillsLine, contactLine] = LINES;
 const [city] = profile.location.split(",");
 const lastEducationId = education.at(-1)?.id;
@@ -194,6 +202,46 @@ const CONTACT_PHOTO_RENDER_PX = 144;
                 <span>
                   {project.startLabel} – {project.endLabel}
                 </span>
+              </p>
+              <ol class="route__pts">
+                {project.points.map((point) => (
+                  <li>{point}</li>
+                ))}
+                <li class="route__end">{project.tech.join(", ")}</li>
+              </ol>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap">
+        <h2 class="h2">
+          <span class="bullet bullet--transfer" aria-hidden="true"></span>
+          Side projects
+        </h2>
+        <p class="lede">{profile.sideProjectsLede}</p>
+        <div class="routes">
+          {sideProjects.map((project) => (
+            <article class={`route line-${project.color}`}>
+              <header class="route__head">
+                <Image
+                  class="route__logo"
+                  src={project.logo}
+                  alt={`${project.name} logo`}
+                  width={LOGO_RENDER_PX}
+                  height={LOGO_RENDER_PX}
+                />
+                <div>
+                  <h3>{project.name}</h3>
+                  <p class="route__blurb">{project.blurb}</p>
+                </div>
+              </header>
+              <p class="route__meta">
+                <a href={project.url} target="_blank" rel="noopener">
+                  {project.urlLabel}
+                </a>
               </p>
               <ol class="route__pts">
                 {project.points.map((point) => (

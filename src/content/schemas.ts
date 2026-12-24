@@ -91,6 +91,7 @@ export const createProfileSchema = (image: ImageFunction) =>
     about: textList,
     favouriteGame: text,
     projectsLede: text,
+    sideProjectsLede: text,
     contactLead: text,
     contactNote: text,
     facts: nonEmptyList(z.strictObject({ value: text, label: text })),
@@ -135,6 +136,19 @@ export const createProjectSchema = (image: ImageFunction) =>
       tech: textList,
     })
     .refine(hasChronologicalDates, chronologyCheck);
+
+/** Something built outside work, which visitors can open for themselves. */
+export const createSideProjectSchema = (image: ImageFunction) =>
+  z.strictObject({
+    order,
+    name: text,
+    color: z.enum(PROJECT_COLORS),
+    logo: requiredImage(image),
+    blurb: text,
+    url: httpsUrl,
+    points: textList,
+    tech: textList,
+  });
 
 export const skillGroupSchema = z.strictObject({
   order,

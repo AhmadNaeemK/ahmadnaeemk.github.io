@@ -3,6 +3,7 @@ import { dateLabels, type DateLabels } from "./month";
 import type {
   createProfileSchema,
   createProjectSchema,
+  createSideProjectSchema,
   educationSchema,
   experienceSchema,
   nowSchema,
@@ -16,6 +17,7 @@ interface Entry<Data> {
 
 type ProfileData = z.output<ReturnType<typeof createProfileSchema>>;
 type ProjectData = z.output<ReturnType<typeof createProjectSchema>>;
+type SideProjectData = z.output<ReturnType<typeof createSideProjectSchema>>;
 type ExperienceData = z.output<typeof experienceSchema>;
 type EducationData = z.output<typeof educationSchema>;
 type SkillGroupData = z.output<typeof skillGroupSchema>;
@@ -27,6 +29,7 @@ export interface RawCollections {
   experience: Entry<ExperienceData>[];
   education: Entry<EducationData>[];
   projects: Entry<ProjectData>[];
+  sideProjects: Entry<SideProjectData>[];
   skills: Entry<SkillGroupData>[];
   now: Entry<NowData>[];
 }
@@ -57,6 +60,7 @@ export interface SiteContent {
   experience: Dated<ExperienceData>[];
   education: Dated<EducationData>[];
   projects: Dated<ProjectData>[];
+  sideProjects: (SideProjectData & { id: string; urlLabel: string })[];
   skills: (SkillGroupData & { id: string })[];
   now: NowItem[];
 }
@@ -145,6 +149,9 @@ export function assembleSiteContent(raw: RawCollections): SiteContent {
     experience: inDisplayOrder("experience", raw.experience).map(withDates),
     education: inDisplayOrder("education", raw.education).map(withDates),
     projects: inDisplayOrder("projects", raw.projects).map(withDates),
+    sideProjects: inDisplayOrder("sideProjects", raw.sideProjects).map(
+      ({ id, data }) => ({ id, ...data, urlLabel: new URL(data.url).host }),
+    ),
     skills: inDisplayOrder("skills", raw.skills).map(({ id, data }) => ({
       id,
       ...data,
